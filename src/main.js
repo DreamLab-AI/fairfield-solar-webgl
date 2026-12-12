@@ -6,7 +6,7 @@ import './styles.css';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
-const MODEL_PATH = 'assets/fairfield-site-2026-10-31.glb';
+const MODEL_PATH = 'assets/fairfield-site-2026-12-12.glb';
 const fmt = (value, digits = 0) => value.toLocaleString('en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 const data = await fetch(assetUrl('data/simulation.json')).then((r) => {
@@ -62,7 +62,7 @@ document.querySelector('#app').innerHTML = `
       <footer>EPSG:27700 · Origin 314083.66 E, 500058.46 N · Elevations are metres AOD (Newlyn)</footer>
     </aside>
   </main>
-  <dialog id="about"><button id="about-close" aria-label="Close">×</button><p class="eyebrow">About the model</p><h2>A planning tool grounded in the design of record.</h2><p>The array is the design of record of ${design.revision}: ${design.panelCount} modules in ${design.rows} stepped rows inside the owner's chosen solar area, the most modules that fit it. Positions and yields come from an hourly layout search over ${design.weather} weather, with the horizon taken from the 2019 Environment Agency surface model, row-to-row shading, diffuse and ground-reflected light, and cell temperature. Terrain is EA LiDAR; vegetation is placed from a canopy-height catalogue.</p><dl><div><dt>Coordinate system</dt><dd>British National Grid, EPSG:27700</dd></div><div><dt>Array</dt><dd>${design.panelCount} × JA Solar ${design.modulePowerW} W, ${design.orientation}, ${design.tiltDegrees}° tilt</dd></div><div><dt>Winter yield</dt><dd>${fmt(design.novFebKwh)} kWh, November to February</dd></div><div><dt>Model status</dt><dd>Planning simulation with a reference module, not a construction survey or setting-out</dd></div></dl></dialog>
+  <dialog id="about"><button id="about-close" aria-label="Close">×</button><p class="eyebrow">About the model</p><h2>A planning tool grounded in the design of record.</h2><p>The array is the design of record of ${design.revision}: ${design.panelCount} modules in ${design.rows} stepped rows inside the owner's chosen solar area, the most modules that fit it. Positions and yields come from an hourly layout search over ${design.weather} weather, with the horizon taken from the 2019 Environment Agency surface model, row-to-row shading, diffuse and ground-reflected light, and cell temperature. Terrain is EA LiDAR; vegetation is placed from a canopy-height catalogue. Fairfield House is shown from the outside as a model matched to photographs on 28 November 2026 and placed by fitting its roof to the 2019 LiDAR (position about ±0.3 m); it is not surveyed.</p><dl><div><dt>Coordinate system</dt><dd>British National Grid, EPSG:27700</dd></div><div><dt>Array</dt><dd>${design.panelCount} × JA Solar ${design.modulePowerW} W, ${design.orientation}, ${design.tiltDegrees}° tilt</dd></div><div><dt>Winter yield</dt><dd>${fmt(design.novFebKwh)} kWh, November to February</dd></div><div><dt>Model status</dt><dd>Planning simulation with a reference module, not a construction survey or setting-out</dd></div></dl></dialog>
 `;
 
 const canvas = document.querySelector('#scene');
