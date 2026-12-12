@@ -31,6 +31,7 @@ Design of record, 31 October 2026:
 - 8,928 kWh modelled annual generation; 850 kWh from November to February; 820 kWh/kWp
 - Per-module position (EPSG:27700 British National Grid), annual and monthly yield
 - Meshopt-compressed glTF site model with the C01 energy store, service path, feature garden and screen planting
+- Fairfield House as an exterior model matched to photographs (28 November 2026), placed by fitting its roof to the 2019 LiDAR
 
 The model is a planning visualisation with a reference module, not a construction survey or setting-out.
 The array sits inside the owner's chosen 127.5 m² solar area and is the most modules that fit it.
@@ -49,7 +50,9 @@ from the layout search). Module positions and yields come from an hourly layout 
 weather for 2019–2020, with the horizon from the 2019 Environment Agency surface model, exact row-to-row
 shading with a bypass-diode penalty, isotropic diffuse and ground-reflected light, and NOCT cell temperature.
 Terrain uses Environment Agency LiDAR (decimated for the browser); vegetation is placed from a canopy-height
-catalogue. Every module node in the glTF carries its identifier, row, coordinates and modelled yield as extras.
+catalogue. The house comes from a separate generator that works from floor plans and photographs: heights, roof forms
+and openings are photo estimates, its position is good to about ±0.3 m, and nothing about it is surveyed. Only the
+exterior is published. Every module node in the glTF carries its identifier, row, coordinates and modelled yield as extras.
 
 ## Licence
 
